@@ -1,0 +1,27 @@
+public class Armstrong {
+    public static void check(int n) {
+        int temp = n, sum = 0, digits = 0;
+
+        // Count digits
+        while (temp != 0) {
+            digits++;
+            temp /= 10;
+        }
+
+        temp = n;
+
+        while (temp != 0) {
+            int d = temp % 10;
+            int power = 1;
+
+            for (int i = 0; i < digits; i++) {
+                power *= d;
+            }
+
+            sum += power;
+            temp /= 10;
+        }
+
+        System.out.println(sum == n ? "Armstrong" : "Not Armstrong");
+    }
+}
